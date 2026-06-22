@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I am Sorry! 🥺</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe6e6; /* Cute pink background */
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 {
+            color: #ff4d4d;
+            font-size: 2em;
+            margin-top: 10px;
+        }
+        p {
+            color: #555;
+            font-size: 1.2em;
+        }
+        .buttons {
+            margin-top: 30px;
+            position: relative;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        #yesBtn {
+            background-color: #ff4d4d;
+            color: white;
+        }
+        #yesBtn:hover {
+            background-color: #ff1a1a;
+            transform: scale(1.1);
+        }
+        #noBtn {
+            background-color: #cccccc;
+            color: #333;
+            position: relative;
+        }
+        .hidden {
+            display: none !important;
+        }
+        img {
+            width: 200px;
+            border-radius: 10px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Main Sorry Screen -->
+<div class="container" id="mainContainer">
+    <img src="https://media.giphy.com/media/d2lcHJTG5Tscg/giphy.gif" alt="Sad Crying GIF">
+    <h1>I am sooo sorry! 🥺</h1>
+    <p>Will you please forgive me?</p>
+    <div class="buttons">
+        <button id="yesBtn" onclick="forgiveMe()">Yes, I forgive you ❤️</button>
+        <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No 😤</button>
+    </div>
+</div>
+
+<!-- Success Screen -->
+<div class="container hidden" id="successContainer">
+    <img src="https://media.giphy.com/media/11sBLVxNs7v6WA/giphy.gif" alt="Happy GIF">
+    <h1>Yay! Thank you! 😍</h1>
+    <p>You are the best! Let's not fight again. ❤️🤐🤐</p>
+</div>
+
+<script>
+    // Make the No button run away
+    function moveButton() {
+        var noBtn = document.getElementById('noBtn');
+        var x = Math.random() * (window.innerWidth - 150);
+        var y = Math.random() * (window.innerHeight - 150);
+        
+        noBtn.style.position = 'fixed';
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+    }
+
+    // Show happy screen when Yes is clicked
+    function forgiveMe() {
+        document.getElementById('mainContainer').classList.add('hidden');
+        document.getElementById('successContainer').classList.remove('hidden');
+    }
+</script>
+
+</body>
+</html>
